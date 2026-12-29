@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Project 2027</title>
+<meta name="claude:search" content="Website for Project 2027 ($2027), a Solana memecoin. Shows the contract address with a copy button, SOL bought back, supply burned, the creator fee split and the story. Black terminal look with a large glitching logo made of text characters. Also called a memecoin landing page or token site.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Project 2027. The trenches get a second chance.">
+
+<script>
+/* =====================================================
+   CONFIG: this is the only part you need to edit.
+   Keep the quote marks. Numbers have no quotes or commas.
+   ===================================================== */
+const CONFIG = {
+  contractAddress: "",      // paste your CA here. Empty = "coming soon"
+
+  solBoughtBack: 0,         // total SOL spent on buybacks, e.g. 12.5
+  supplyBurned: 0,          // total tokens burned, e.g. 25000000
+  lastUpdated: "",          // e.g. "Jan 3, 2027"
+
+  projectWallet: "",        // public address doing the buybacks and burns
+  xLink: "",                // e.g. "https://x.com/yourname"
+  telegramLink: "",         // e.g. "https://t.me/yourgroup"
+
+  totalSupply: 1000000000   // starting supply, used to work out % burned
+};
+/* ================= END OF CONFIG ================== */
+</script>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#f2f2f2;--mid:#a6a6a6;--dim:#858585;--line:#2b2b2b;--box:#0a0a0a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#000 repeating-linear-gradient(#0000 0 3px,#ffffff06 3px 4px);color:var(--ink);font:15px/1.65 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;overflow-x:clip}
+.in{max-width:1200px;margin:auto;padding-inline:max(3vw,16px)}
+h1,h2,p{margin:0}a{color:inherit}[hidden]{display:none!important}
+.box{border:1px solid var(--line);background:var(--box)}
+.bar{display:flex;justify-content:space-between;gap:16px;padding:10px 16px;border-bottom:1px solid var(--line);color:var(--mid);font-size:13px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;font:700 14px "JetBrains Mono",ui-monospace,monospace;text-decoration:none;border:1px solid #444;background:#000;color:var(--ink);cursor:pointer}
+.btn::before{content:">";margin-right:9px;color:var(--dim)}
+.btn:hover{border-color:#fff}.btn.w{background:#fff;color:#000;border-color:#fff}.btn.w::before{color:#666}.btn.w:hover{background:#d4d4d4}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+section{padding-block:clamp(44px,6vw,76px);border-top:1px solid #1c1c1c}
+h2{display:flex;align-items:center;gap:16px;font-size:20px;font-weight:700;margin-bottom:26px}
+h2::after{content:"";flex:1;border-top:1px dashed #3a3a3a}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:#000;border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:6px 18px;min-height:62px}
+nav a:not(.btn){display:inline-flex;align-items:center;min-height:44px;color:var(--mid);text-decoration:none;font-size:14px}
+nav a:not(.btn):hover{color:#fff}
+nav .logo{color:#fff!important;font-weight:800;font-size:16px!important;gap:10px;margin-right:auto;white-space:nowrap}
+.logo canvas{width:36px;height:36px}
+@media(max-width:760px){nav .s{display:none!important}}
+.hero{border:0;padding-block:clamp(28px,4vw,56px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:36px 48px;align-items:center}
+h1{font-size:clamp(34px,4.6vw,58px);line-height:1.34;font-weight:800;letter-spacing:-.03em}
+h1 mark{line-height:1;background:#fff;color:#000;padding:0 .14em;box-decoration-break:clone;-webkit-box-decoration-break:clone;white-space:nowrap}
+.lead{margin:24px 0;color:#c9c9c9;font-size:16px;max-width:54ch}
+.ca .b{padding:16px;display:grid;gap:14px}
+.ca code{font:500 15px/1.5 inherit;font-family:inherit;overflow-wrap:anywhere}
+#logo{display:block;width:100%;aspect-ratio:1;cursor:crosshair;touch-action:pan-y}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}.art{order:-1;width:100%;max-width:520px;margin-inline:auto}}
+</style>
+<nav><div class="in">
+  <a class="logo" href="#top"><canvas id="mini" width="108" height="108" aria-hidden="true"></canvas>PROJECT 2027</a>
+  <a class="s" href="#fees">[fees]</a><a class="s" href="#how">[how it works]</a><a class="s" href="#story">[story]</a>
+  <a class="btn" id="x" hidden>x</a><a class="btn" id="tg" hidden>tg</a>
+</div></nav>
+
+<section class="hero" id="top"><div class="in">
+  <div>
+    <h1>The trenches get a <mark>second chance.</mark></h1>
+    <p class="lead">We tried to bring back the trenches and came up short. Project 2027 is the next attempt. The goal: a $1B runner.</p>
+    <div class="box ca">
+      <div class="bar"><span>$2027 contract address</span><span id="state">not launched</span></div>
+      <div class="b">
+        <code id="ca">coming soon_</code>
+        <div class="row" id="live" hidden><button class="btn w" id="copy" type="button">copy</button><a class="btn" id="buy">pump.fun</a><a class="btn" id="chart">chart</a></div>
+      </div>
+    </div>
+  </div>
+  <canvas class="art" id="logo" role="img" aria-label="Project 2027 logo: a coin reading 2027, drawn in glitching text characters"></canvas>
+</div></section>
+
+<style>
+.nums{border:0;padding-top:0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pair>div{padding:24px}.pair>div+div{border-left:1px solid var(--line)}
+.pair b{display:block;font-size:clamp(36px,6vw,68px);line-height:1.15;font-weight:800;letter-spacing:-.04em;overflow-wrap:anywhere}
+.pair span,.note{color:var(--mid)}.note{margin-top:14px;font-size:14px}
+@media(max-width:600px){.pair{grid-template-columns:minmax(0,1fr)}.pair>div+div{border-left:0;border-top:1px solid var(--line)}}
+</style>
+<section class="nums"><div class="in">
+  <div class="box pair">
+    <div><span>Amount of SOL bought back</span><b id="sol">0</b><span>SOL</span></div>
+    <div><span>Amount of supply burned</span><b id="burn">0%</b><span id="tok">0 tokens</span></div>
+  </div>
+  <p class="note">Totals are updated by hand. <span id="upd"></span> <span id="proof">Buybacks and burns are on-chain, so anyone can check them.</span></p>
+</div></section>
+
+<style>
+.f{display:grid;grid-template-columns:150px minmax(0,1fr) 64px minmax(0,1.15fr);gap:6px 24px;align-items:center;padding:18px 16px;border-top:1px solid var(--line)}
+.f:first-of-type{border-top:0}.f b{font-size:16px}.f strong{font-size:20px}.f span{color:var(--mid)}
+.f i{height:20px;background:radial-gradient(circle,#555 1px,#0000 1.2px) 0 0/5px 5px}
+.f i::before{content:"";display:block;height:100%;width:var(--w);background:#fff}
+@media(max-width:760px){.f{grid-template-columns:minmax(0,1fr) auto}.f i,.f span{grid-column:1/-1}.f strong{grid-row:1;grid-column:2}}
+</style>
+<section id="fees"><div class="in">
+  <h2>Where the creator fees go</h2>
+  <div class="box">
+    <div class="f"><b>Buybacks</b><i style="--w:30%"></i><strong>30%</strong><span>Buys $2027 on the open market</span></div>
+    <div class="f"><b>Burns</b><i style="--w:30%"></i><strong>30%</strong><span>Removes $2027 from supply for good</span></div>
+    <div class="f"><b>DexScreener</b><i style="--w:30%"></i><strong>30%</strong><span>Pays for token info, boosts and visibility</span></div>
+    <div class="f"><b>Treasury</b><i style="--w:10%"></i><strong>10%</strong><span>Covers the cost of running the project</span></div>
+  </div>
+</div></section>
+
+<style>
+.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.g p{padding:18px 16px 22px;color:#c4c4c4}.g .bar{color:#fff;font-weight:700;font-size:15px}
+@media(max-width:860px){.g{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="how"><div class="in">
+  <h2>How it works</h2>
+  <div class="g">
+    <div class="box"><div class="bar">Trades create fees</div><p>Every $2027 trade earns creator fees in SOL. We collect them as they build up.</p></div>
+    <div class="box"><div class="bar">Fees buy and burn</div><p>We do each buyback and burn ourselves. Buybacks are market buys, so you'll see them on the chart.</p></div>
+    <div class="box"><div class="bar">Totals go up here</div><p>After each round we update the SOL bought back and the supply burned on this page.</p></div>
+  </div>
+</div></section>
+
+<style>
+.st p{font-size:clamp(17px,2vw,22px);line-height:1.6;max-width:62ch;margin-bottom:18px;color:#d6d6d6}
+footer{border-top:1px solid var(--line);padding-block:28px;color:var(--mid);font-size:13px}footer p{max-width:95ch}
+</style>
+<section id="story" class="st"><div class="in">
+  <h2>Why 2027</h2>
+  <p>The trenches used to be where a joke could turn into a billion-dollar coin. We wanted to bring that back, and we didn't get there.</p>
+  <p>A new year is a clean start. One coin, one goal, and 60% of creator fees spent on buybacks and burns.</p>
+</div></section>
+<footer><div class="in"><p>$2027 is a memecoin with no promise of profit. $1B is a goal, not a forecast, and the price can go to zero. Nothing here is financial advice.</p></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),C=CONFIG,ca=C.contractAddress.trim(),w=C.projectWallet.trim();
+const link=(i,u)=>{if(/^https:\/\//.test(u)){const a=$(i);a.href=u;a.target='_blank';a.rel='noopener';a.hidden=false}};
+const n=(v,d)=>(Number(v)||0).toLocaleString('en-US',{maximumFractionDigits:d});
+link('x',C.xLink.trim());link('tg',C.telegramLink.trim());
+$('sol').textContent=n(C.solBoughtBack,2);
+$('burn').textContent=n(C.supplyBurned/C.totalSupply*100,2)+'%';
+$('tok').textContent=n(C.supplyBurned,0)+' tokens';
+if(C.lastUpdated)$('upd').textContent='Last updated '+C.lastUpdated+'.';
+if(w){const a=document.createElement('a');a.href='https://solscan.io/account/'+encodeURIComponent(w);a.target='_blank';a.rel='noopener';a.textContent='Check the project wallet on Solscan.';$('proof').replaceChildren(a)}
+if(ca){
+  const e=encodeURIComponent(ca);
+  $('ca').textContent=ca;$('live').hidden=false;$('state').textContent='launched';
+  link('buy','https://pump.fun/coin/'+e);link('chart','https://dexscreener.com/solana/'+e);
+  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(ca);$('copy').textContent='copied'}catch{getSelection().selectAllChildren($('ca'));$('copy').textContent='selected'}setTimeout(()=>$('copy').textContent='copy',1800)};
+}
+}
+</script>
+
+<script>
+/* The logo: every character is its own moving piece. */
+{
+const ART=[
+"                         .:---=----.",
+"                      :=###########**+:.",
+"                   .-%%###*#*##==#+=*#*#*.",
+"                 .=####-=-..::-.....---+##=:",
+"               .-###=-=................=:+##*:",
+"              -###-::............... ....::###=",
+"            .*###-:.......................:.=##+.",
+"           .*#*=:............................-###-",
+"          .*#+=...............................-=##-",
+"         .*#+-................. ...............==##:",
+"         *#*:...................................:=#*",
+"        *#*-.....................................-+#-",
+"       -##:.................... ...................*#-",
+"      :##-..........................................##",
+"      ##=-..........................................=#-",
+"     :#*-...........................................:*#.",
+"     =#=.............................................=#=",
+"    :##................ ........ ....................:#*:",
+"    *##-....-++++-.....-+++=:.....=++++:..++++++++++..=#:",
+"    %#:....=######=...+######-...*######-.##########..:**",
+"   :%#:...-########:.=########:.-########:*#########...##.",
+"   *#+: ..####*#####.####*####= ####*####**#########..:*#-",
+"   %%:....###*..####.###+ .####.###= :####......*##=...-%=",
+"  :%#:... ###-. *###:###:. *###.###.. ####...  :%##....:##",
+"  -%#-....###...##%#:###:..####.###...#%##... .#%##....-##.",
+"  *#=:..........####:###: .##%#......:%%#*.....###-.....##",
+"  =%=..... . ..=%##+:###...*%##... ..##%#-....+###.....:##.",
+"  =%=.........=####.:###:..####.....+###*.....###*.....+##:",
+"  *#-........=####-.:###:..####....*####:....-%##-......##:",
+"  =%=.......+####=. :###...*###...+####-.....*###......=##",
+"  -#=......-####=...:###...*### .+####-.....:####......:##",
+"  =#=......####+....:###...*###..####-......=###=.......##",
+"  .##:....=####.....:%##...##%#.+#%#=.......#%#%.......:#=",
+"  .##-... ####- . ..:###: .####.####. ......####.......=#+",
+"   ##:... ####+++*++.###*=+##%#.###*++**+=.-###+.......##-",
+"   -#=... #######%##.*########-.##########.*###:......:#+",
+"   .##:...##########..#######+..########## ####.......-#=",
+"   .+#-.. ##########. :*####=...##########.####.......##-",
+"    -##..................:...........................=#+",
+"    .##-.............................................*#-",
+"     =#*-...........................................-*+:",
+"     :*#=...........................................=#-.",
+"      *##..........................................:#=:",
+"      :#%+........................................-#+-",
+"       -##=:.....................................-++=",
+"        =##+-...................................-=#=.",
+"        :+##=:.................................=-#+:",
+"         :*##=................................--#=-.",
+"          :*##=..............................-=#+-",
+"           :*###:...........................-#+=-",
+"            :=*#+::........................-#+=:",
+"             .==*#=-:...................:-*#=-:",
+"               :-+##=-.:.............:-=+#+=-.",
+"                :-=#####-.:.--:=-:::=####=-:",
+"                  .-=**###%%#***#%#***+=-:",
+"                    :--=***########=--:..",
+"                       :---=-===---:..",
+"                          ....:.."
+];
+const SET=' .:-=+*#%@',N=64,cv=document.getElementById('logo'),ctx=cv.getContext('2d');
+const top0=(N-ART.length)/2,left0=(N-Math.max(...ART.map(r=>r.length)))/2;
+const P=[];
+ART.forEach((r,y)=>[...r].forEach((c,x)=>{const l=SET.indexOf(c);if(l>0)P.push({x:x+left0,y:y+top0,l,dx:0,dy:0,vx:0,vy:0,s:Math.random()*6.28})}));
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+let S=0,cell=0,atlas,mx=-99,my=-99,seen=true,last=0,slices=[],nextG=700,burst=0,nextB=5200;
+const R=Math.random;
+function size(){
+  const d=Math.min(devicePixelRatio||1,2);S=Math.round(cv.clientWidth*d);if(!S)return;
+  cv.width=cv.height=S;cell=S/N;
+  const k=Math.ceil(cell*1.4);atlas=document.createElement('canvas');atlas.width=k*10;atlas.height=k;atlas.k=k;
+  const a=atlas.getContext('2d');a.font=`800 ${cell*1.12}px "JetBrains Mono",monospace`;a.textAlign='center';a.textBaseline='middle';
+  for(let i=1;i<10;i++){const v=[0,95,120,165,190,205,225,240,250,255][i];a.fillStyle=`rgb(${v},${v},${v})`;a.fillText(SET[i],k*i+k/2,k/2)}
+  paint(0,true);
+}
+function paint(t,flat){
+  ctx.clearRect(0,0,S,S);const k=atlas.k,o=(k-cell)/2;
+  const sweep=(t/38)%(N+26)-13;
+  for(const p of P){
+    let l=p.l,x=p.x,y=p.y;
+    if(!flat){
+      const f=R();
+      if(f<.035)l=1+(R()*9|0);else if(l>5&&f<.16)l=6+(R()*4|0);
+      x+=p.dx+Math.sin(t/620+p.y*.22)*.16+Math.sin(t/240+p.s)*.09;
+      y+=p.dy+Math.cos(t/300+p.s)*.11;
+      const q=Math.abs(p.y-sweep);if(q<2.2){x+=(2.2-q)*.5;l=Math.min(9,l+2)}
+      for(const s of slices)if(p.y>=s.y&&p.y<s.y+s.h){x+=s.d;if(R()<.22)l=1+(R()*9|0);if(s.g&&l>5){ctx.globalAlpha=.32;ctx.drawImage(atlas,k*l,0,k,k,(x-s.d*1.8)*cell-o,y*cell-o,k,k);ctx.globalAlpha=1}}
+    }
+    ctx.drawImage(atlas,k*l,0,k,k,x*cell-o,y*cell-o,k,k);
+  }
+}
+function step(t){
+  if(t>nextG){ /* rows of the coin slip sideways */
+    slices=Array.from({length:2+(R()*5|0)},()=>({y:R()*N|0,h:1+(R()*6|0),d:(R()-.5)*13,g:R()<.6,e:t+60+R()*220}));
+    nextG=t+(R()<.4?130:500+R()*1500);
+  }
+  slices=slices.filter(s=>s.e>t);
+  if(t>nextB){for(const p of P){const a=Math.atan2(p.y-32,p.x-32)+(R()-.5)*1.4,v=R()*1.5;p.vx+=Math.cos(a)*v;p.vy+=Math.sin(a)*v}nextB=t+6000+R()*4500} /* coin breaks apart, then rebuilds */
+  for(const p of P){
+    const ax=p.x+p.dx-mx,ay=p.y+p.dy-my,d=ax*ax+ay*ay;
+    if(d<64){const m=(8-Math.sqrt(d))*.045,r=Math.sqrt(d)||1;p.vx+=ax/r*m;p.vy+=ay/r*m}
+    p.vx=(p.vx-p.dx*.035)*.86;p.vy=(p.vy-p.dy*.035)*.86;p.dx+=p.vx;p.dy+=p.vy;
+  }
+}
+function loop(t){
+  requestAnimationFrame(loop);
+  if(!seen||still.matches||!S||t-last<32)return;last=t;step(t);paint(t,false);
+}
+const move=e=>{const b=cv.getBoundingClientRect();mx=(e.clientX-b.left)/b.width*N;my=(e.clientY-b.top)/b.height*N};
+cv.addEventListener('pointermove',move);cv.addEventListener('pointerdown',move);
+for(const e of['pointerleave','pointerup','pointercancel'])cv.addEventListener(e,()=>mx=my=-99);
+const io=new IntersectionObserver(e=>seen=e[0].isIntersecting);io.observe(cv);
+const ro=new ResizeObserver(size);ro.observe(cv);
+still.addEventListener('change',size);
+document.fonts?.load('800 16px "JetBrains Mono"').then(size,()=>{});
+/* small logo in the menu and browser tab */
+const m=document.getElementById('mini'),c=m.getContext('2d'),u=108/N;
+for(const p of P){const v=p.l>5?255:p.l>2?120:45;c.fillStyle=`rgb(${v},${v},${v})`;c.fillRect(p.x*u,p.y*u,u*.95,u*.95)}
+const ic=document.createElement('link');ic.rel='icon';ic.href=m.toDataURL();document.head.append(ic);
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
